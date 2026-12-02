@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mamá Factura | Yorbelis Martínez</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#304B5E;--sec:#C48324;--tit:#1F303D;--cla:#F1F1E6;--azu:#B6D1E8;--txt:#2B3640;--sua:#6B7680;--lin:#E3E6E8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--txt);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+.in{max-width:600px;margin:0 auto;padding:0 20px}
+section{padding:44px 0}
+h1,h2,h3{color:var(--tit);line-height:1.15;margin:0 0 14px}
+h2{font-size:28px;font-weight:800}
+h3{font-size:19px}
+p{margin:0 0 14px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sec);margin-bottom:10px}
+.nota{font-size:14px;color:var(--sua)}
+.top{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.95);border-bottom:1px solid var(--lin)}
+.top .in{display:flex;justify-content:space-between;align-items:center;height:58px}
+.mini{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--tit);font-size:15px}
+.sello{width:30px;height:30px;border-radius:50%;background:var(--cla);display:grid;place-items:center;font-weight:700;color:#000;font-size:13px}
+.btn{display:block;text-align:center;border:0;border-radius:14px;background:var(--sec);color:#fff;font-family:inherit;font-weight:800;font-size:18px;padding:18px;text-decoration:none;box-shadow:0 6px 0 #9A6519}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #9A6519}
+.btn.chico{display:inline-block;font-size:14px;padding:10px 16px;border-radius:99px;box-shadow:none}
+.hero{text-align:center;padding-top:34px}
+.logo{display:inline-block;position:relative;margin:4px auto 22px}
+.logo .tag{display:inline-block;background:var(--pri);color:#fff;font-weight:800;font-size:40px;line-height:1;padding:16px 26px 18px;border-radius:22px;transform:rotate(-2deg);letter-spacing:-.5px}
+.logo .tag i{font-style:normal;color:var(--sec)}
+.logo .con{position:absolute;right:-6px;bottom:-14px;background:var(--sec);color:#fff;font-size:12px;font-weight:700;padding:5px 12px;border-radius:99px;transform:rotate(3deg)}
+.logo .chispa{position:absolute;left:-16px;top:-12px;color:var(--sec);font-size:26px}
+.hero h1{font-size:36px;font-weight:800}
+.marca-txt{background:linear-gradient(transparent 62%,var(--azu) 62%);padding:0 2px}
+.hero .sub{font-size:21px;font-weight:700;color:var(--sec);margin:-4px 0 16px}
+.mock{background:#fff;border:1px solid var(--lin);border-radius:20px;box-shadow:0 18px 40px rgba(31,48,61,.12);padding:18px;text-align:left;margin:30px 0 8px}
+.mock .cab{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mock .cab b{color:var(--tit)}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#E8F0E6;color:#2E5A2A}
+.campo{border:1px solid var(--lin);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.campo small{display:block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sua)}
+.campo span{color:var(--tit);font-weight:700}
+.ab{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;gap:6px;margin:8px 0 26px}
+.ab div{border-radius:16px;padding:16px;font-weight:700;font-size:15px}
+.ab .a{background:#F4F5F6;color:var(--sua)}
+.ab .b{background:var(--pri);color:#fff}
+.ab .f{text-align:center;color:var(--sec);font-size:26px;font-weight:800;padding:0}
+.paso{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--lin)}
+.num{font-size:34px;font-weight:800;color:var(--sec);line-height:1}
+.oscuro{background:var(--pri);color:#fff}
+.oscuro h2,.oscuro h3{color:#fff}
+.oscuro .eyebrow{color:var(--azu)}
+.sales{display:grid;gap:12px}
+.sales div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px}
+.sales b{display:block;color:var(--sec);font-size:13px;letter-spacing:.1em;margin-bottom:4px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}
+.datos div{background:var(--cla);border-radius:14px;padding:14px 8px;text-align:center}
+.datos b{display:block;font-size:22px;color:var(--tit)}
+.datos span{font-size:12px;color:var(--sua)}
+.frase{border-left:3px solid var(--sec);padding:4px 0 4px 14px;color:var(--tit);font-weight:700}
+.lista p{display:flex;gap:10px}
+.lista p:before{content:"✓";color:var(--sec);font-weight:800}
+.precio{border:2px solid var(--sec);border-radius:22px;padding:26px 20px;text-align:center;box-shadow:0 18px 40px rgba(196,131,36,.15)}
+.precio .tagmini{display:inline-block;background:var(--pri);color:#fff;font-weight:800;padding:8px 16px;border-radius:12px;transform:rotate(-2deg);margin-bottom:16px}
+.precio .tagmini i{font-style:normal;color:var(--sec)}
+.precio ul{list-style:none;padding:0;margin:0 0 18px;text-align:left}
+.precio li{padding:8px 0;border-bottom:1px solid var(--lin)}
+.precio li:before{content:"✓ ";color:var(--sec);font-weight:800}
+.cifra{font-size:56px;font-weight:800;color:var(--tit);line-height:1;margin:6px 0}
+details{border-bottom:1px solid var(--lin);padding:16px 0}
+summary{font-weight:700;color:var(--tit);cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary:after{content:"+";color:var(--sec);font-weight:800;font-size:22px;line-height:1}
+details[open] summary:after{content:"−"}
+details p{margin:10px 0 0}
+footer{padding:30px 0 50px;text-align:center}
+.bono{display:grid;grid-template-columns:54px 1fr;gap:14px;border:1px solid var(--lin);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 10px 24px rgba(31,48,61,.06)}
+.bico{width:54px;height:54px;border-radius:14px;background:var(--pri);color:var(--sec);display:grid;place-items:center;font-size:24px;font-weight:800}
+.antes{background:var(--cla);border-radius:14px;padding:14px 16px;font-size:15px;margin:0 0 18px}
+.mod{font-weight:800;color:var(--pri);font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin:22px 0 4px}
+.fecha{font-size:14px;color:var(--sua);margin-top:12px}
+.dia{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:22px 0;border-top:1px solid var(--lin)}
+.dia .hora{font-weight:800;color:var(--sec);font-size:14px;padding-top:3px}
+.pant{border:1px solid var(--lin);border-radius:16px;padding:14px;margin-top:10px;box-shadow:0 10px 24px rgba(31,48,61,.08)}
+.video{background:var(--pri);border-radius:12px;height:120px;display:grid;place-items:center;color:#fff;font-size:34px}
+.burbuja{background:#F4F7F9;border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:15px;margin-bottom:8px}
+.burbuja.yo{background:var(--cla);border-radius:14px 14px 4px 14px;margin-left:30px}
+.check{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--lin);font-size:15px}
+.check b{color:#2E5A2A}
+.grito{text-align:center}
+.grito h2{font-size:30px}
+.grito .lineas{font-weight:800;letter-spacing:.06em;color:var(--pri);margin:18px 0 24px;line-height:2}
+.manif{background:var(--tit);color:#fff;text-align:center}
+.manif h2{color:#fff;font-size:30px}
+.manif p{color:#DCE3E8}
+.manif .fuerte{color:#fff;font-weight:800;font-size:20px}
+
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <div class="mini"><span class="sello">ym</span>Mamá Factura</div>
+  <a class="btn chico" href="#precio">Quiero entrar</a>
+</div></div>
+
+<!-- Portada -->
+<section class="hero"><div class="in">
+  <div class="logo"><span class="chispa">✦</span><span class="tag">Mamá <i>Factura</i></span><span class="con">con Yorbelis Martínez</span></div>
+  <h1>De talento a <span class="marca-txt">oferta lista</span> para vender</h1>
+  <p class="sub">sin adivinar qué vender ni cuánto cobrar</p>
+  <p>Para mamás con habilidades que todavía no cobran por ellas. Te llevo del punto A al punto B con un proceso guiado, corto y grabado, para avanzar desde casa con tu bebé cerca.</p>
+  <a class="btn" href="#precio">Únete por $47</a>
+  <p class="fecha">Inscripciones abiertas desde el martes 8 de diciembre.</p>
+
+  <div class="mock">
+    <div class="cab"><b>Mi plantilla de oferta</b><span class="pill">Lista ✓</span></div>
+    <div class="campo"><small>Qué vendo</small><span>Mamá Factura: de talento a oferta lista para vender</span></div>
+    <div class="campo"><small>A quién</small><span>Mamás con habilidades que todavía no cobran por ellas</span></div>
+    <div class="campo"><small>Qué incluye</small><span>Método de 7 pasos y la plantilla de oferta</span></div>
+    <div class="campo" style="margin:0"><small>Precio</small><span>$47</span></div>
+  </div>
+  <p class="nota">Esta es mi plantilla real: la oferta que estás leyendo salió de aquí.</p>
+</div></section>
+
+<!-- Del punto A al B -->
+<section style="padding-top:20px"><div class="in">
+  <div class="eyebrow">Cómo funciona</div>
+  <h2>Del punto A al punto B, en 7 pasos</h2>
+  <div class="ab">
+    <div class="a">«Sé hacer cosas, pero no sé qué vender»</div>
+    <div class="f">→</div>
+    <div class="b">«Tengo mi oferta escrita y lista para vender»</div>
+  </div>
+  <div class="antes"><b>Antes, gratis:</b> el test Ikigai te dice dónde estás. Mamá Factura empieza justo ahí y te lleva hasta tu oferta.</div>
+  <div class="mod">Módulo 1 · Tu enfoque</div>
+  <div class="paso"><div class="num">01</div><div><h3>Del resultado a una decisión</h3><p>Eliges el talento con el que vas a empezar, y dejas los demás para después.</p></div></div>
+  <div class="paso"><div class="num">02</div><div><h3>Tu clienta</h3><p>Una persona concreta y su problema, no «todo el mundo».</p></div></div>
+  <div class="paso"><div class="num">03</div><div><h3>Lo que ella ya busca</h3><p>Cómo darte cuenta de qué necesita hoy y por qué ya paga, antes de armar nada.</p></div></div>
+  <div class="mod">Módulo 2 · Tu oferta</div>
+  <div class="paso"><div class="num">04</div><div><h3>Qué entregas exactamente</h3><p>Lo que incluye y lo que no, para que se entienda a la primera.</p></div></div>
+  <div class="paso"><div class="num">05</div><div><h3>Tu precio, con lógica</h3><p>Un número que puedes explicar y defender sin pena.</p></div></div>
+  <div class="paso"><div class="num">06</div><div><h3>El nombre de tu oferta</h3><p>Uno que se recuerde y diga lo que resuelves.</p></div></div>
+  <div class="paso"><div class="num">07</div><div><h3>Tu oferta lista</h3><p>La escribes en la plantilla y sales con ella lista para mostrarla y venderla.</p></div></div>
+  <a class="btn" href="#precio" style="margin-top:10px">Quiero entrar a Mamá Factura</a>
+</div></section>
+
+
+<!-- Por dentro -->
+<section style="padding-top:10px"><div class="in">
+  <div class="eyebrow">Por dentro</div>
+  <h2>Así avanzas en cada módulo</h2>
+  <p>No es un PDF para imprimir y olvidar. Cada módulo es corto y termina con algo hecho.</p>
+  <div class="dia"><div class="hora">Paso 1</div><div><h3>Ves la clase</h3><p>Un video corto donde te explico qué vamos a resolver y por qué importa para tu oferta.</p>
+    <div class="pant"><div class="video">▶</div><p class="nota" style="margin:8px 0 0">Módulo 2 · Tu oferta</p></div></div></div>
+  <div class="dia"><div class="hora">Paso 2</div><div><h3>Respondes preguntas guiadas</h3><p>Preguntas concretas, una por una, sobre tu talento, tu clienta y tu forma de trabajar.</p>
+    <div class="pant"><div class="burbuja">¿Quién te pide esto con más frecuencia y qué problema tiene en ese momento?</div><div class="burbuja yo">Mamás del colegio que quieren fiestas bonitas y no tienen tiempo.</div></div></div></div>
+  <div class="dia"><div class="hora">Paso 3</div><div><h3>Tu oferta queda escrita</h3><p>Con tus respuestas completas la plantilla. Al terminar, la tienes lista para mostrar.</p>
+    <div class="pant"><div class="check">Qué vendo<b>✓</b></div><div class="check">A quién<b>✓</b></div><div class="check">Qué incluye<b>✓</b></div><div class="check" style="border:0">Mi precio<b>✓</b></div></div></div></div>
+  <p class="nota">Pantallas de ejemplo, con un negocio de ejemplo.</p>
+</div></section>
+
+<!-- Con qué sales -->
+<section class="oscuro"><div class="in">
+  <div class="eyebrow">Lo que te llevas</div>
+  <h2>¿Con qué sales?</h2>
+  <div class="sales">
+    <div><b>01</b><h3>Claridad sobre lo tuyo</h3>Sabes cuál de tus talentos vale la pena convertir en oferta.</div>
+    <div><b>02</b><h3>A quién le vendes</h3>Una persona concreta con un problema real, no «a todo el mundo».</div>
+    <div><b>03</b><h3>Tu precio, con lógica</h3>Un número que puedes explicar y defender sin pena.</div>
+    <div><b>04</b><h3>Tu oferta escrita</h3>Lista para mostrarla a tu primera clienta.</div>
+  </div>
+</div></section>
+
+
+
+<!-- Mi propio caso -->
+<section style="background:var(--cla)"><div class="in">
+  <div class="eyebrow">Sin testimonios inventados</div>
+  <h2>Todavía no tengo testimonios. Tengo algo más honesto: esta página.</h2>
+  <p>Mamá Factura es mi propio caso. Hice el test Ikigai, seguí este mismo proceso y salí con una oferta: su nombre, a quién va, qué incluye y su precio. Es la que estás leyendo ahora.</p>
+  <p>Es decir, el método ya funcionó una vez para lo que promete: convertir un talento en una oferta lista para vender. Conmigo.</p>
+  <p class="frase" style="margin:0">Las primeras mamás que entren serán mis primeros testimonios, y quiero que sean de verdad.</p>
+</div></section>
+
+
+<!-- Bonos -->
+<section style="padding-top:10px"><div class="in">
+  <div class="eyebrow">Además, de regalo</div>
+  <h2>2 bonos para que salgas con tu oferta y la muevas</h2>
+  <div class="bono"><div class="bico">$</div><div><div class="nota" style="font-weight:700;color:var(--sec)">BONO 1</div><h3>Calculadora de precio</h3><p style="margin:0">Una herramienta en línea: pones tus gastos, tus horas y lo que quieres ganar por hora, y te sugiere tu precio y tu mínimo. Si pones lo que cobran otras, te dice si estás dentro del rango. Funciona desde el celular.</p></div></div>
+  <div class="bono"><div class="bico">▶</div><div><div class="nota" style="font-weight:700;color:var(--sec)">BONO 2</div><h3>Guía «Crea tu contenido con IA, con bebé en casa»</h3><p style="margin:0">Un test para descubrir tu mejor formato (carruseles con IA, imágenes, videos de 7 segundos o hablar a cámara, aunque no quieras grabarte), una rutina real de 3 momentos que aguanta llantos y pañales, y un plan B para los días sin siesta.</p></div></div>
+</div></section>
+
+<!-- Frase de impacto -->
+<section class="grito"><div class="in">
+  <h2>Si no sabes qué vendes, da igual cuánto publiques.</h2>
+  <p>Primero se ordena la oferta. Después se comunica.</p>
+  <div class="lineas">QUÉ VENDER.<br>A QUIÉN.<br>A QUÉ PRECIO.</div>
+  <a class="btn" href="#precio">Listo, quiero entrar</a>
+</div></section>
+
+<!-- Quién te acompaña -->
+<section><div class="in">
+  <div class="eyebrow">Quién te acompaña</div>
+  <h2>Ordenar procesos es mi especialidad</h2>
+  <div class="datos">
+    <div><b>+10</b><span>años ordenando procesos de negocio</span></div>
+    <div><b>A → B</b><span>un método paso a paso</span></div>
+    <div><b>Mamá</b><span>con bebé en brazos, como tú</span></div>
+  </div>
+  <p>Soy Yorbelis Martínez. Mi trabajo es tomar algo desordenado y convertirlo en un proceso que se puede seguir. En Mamá Factura uso esa misma forma de ordenar, llevada a tu talento, para que salgas con una oferta lista y no con más ideas sueltas.</p>
+  <p class="frase">«Ayudo a mujeres con habilidades o buenos productos a convertir sus ideas en ingresos: ordeno su proceso, les enseño a comunicarlo con IA y las acompaño hasta que lo ejecutan.»</p>
+</div></section>
+
+<!-- Para quién -->
+<section style="background:var(--cla)"><div class="in">
+  <h2>Es para ti si...</h2>
+  <div class="lista">
+    <p>Tienes una habilidad que otras personas ya te piden.</p>
+    <p>Quieres empezar desde casa sin tenerlo todo resuelto.</p>
+    <p>Prefieres pasos cortos a cursos eternos.</p>
+  </div>
+  <p class="nota" style="margin:8px 0 0"><b>No es para ti si</b> buscas ganancias rápidas garantizadas: nadie te las puede prometer con honestidad, y yo tampoco.</p>
+</div></section>
+
+<!-- Precio -->
+<section id="precio"><div class="in">
+  <div class="eyebrow" style="text-align:center">Tu inversión</div>
+  <h2 style="text-align:center">Esto es todo lo que te llevas</h2>
+  <div class="precio">
+    <div class="tagmini">Mamá <i>Factura</i></div>
+    <ul>
+      <li>Módulo 1: Tu enfoque (pasos 1 a 3)</li>
+      <li>Módulo 2: Tu oferta (pasos 4 a 7)</li>
+      <li>Plantilla de oferta lista para completar</li>
+      <li>Bono 1: Calculadora de precio</li>
+      <li>Bono 2: Guía «Crea tu contenido con IA, con bebé en casa»</li>
+      <li>Grabado y corto: lo ves desde el celular</li>
+    </ul>
+    <div class="cifra">$47</div>
+    <p class="nota">Pago único</p>
+    <a class="btn" href="https://wa.me/50766284565?text=Hola%20Yorbelis%2C%20quiero%20comprar%20%C2%ABMam%C3%A1%20Factura%C2%BB." target="_blank" rel="noopener">Comprar Mamá Factura</a>
+    <p class="nota" style="margin:14px 0 0">Pago seguro en Hotmart · 7 días de garantía</p>
+    <p style="margin:14px 0 0;font-weight:700;color:var(--pri)">✦ Y una sorpresa para quienes terminen su oferta. Te la cuento adentro.</p>
+    <p class="nota" style="margin:10px 0 0">Si después quieres seguir con mi programa completo, te descuento estos $47.</p>
+  </div>
+</div></section>
+
+
+<!-- Manifiesto -->
+<section class="manif"><div class="in">
+  <div class="eyebrow">Manifiesto</div>
+  <h2>NO VENGO A VENDERTE HUMO.</h2>
+  <p>No te prometo cifras ni ganancias rápidas. Nadie puede prometértelas con honestidad.</p>
+  <p class="fuerte">Te prometo un proceso: entras con un talento y sales con una oferta lista.</p>
+  <p style="margin:0">Lo demás lo construyes tú, con algo claro en la mano.</p>
+</div></section>
+
+<!-- Preguntas -->
+<section style="padding-top:10px"><div class="in">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Y si mi idea no sirve?</summary><p>El test te muestra tus opciones y el módulo 1 te ayuda a elegir con cuál sí vale la pena empezar, antes de vender.</p></details>
+  <details><summary>No tengo mucho tiempo.</summary><p>Los módulos son cortos y grabados: los ves cuando puedas, desde el celular.</p></details>
+  <details><summary>¿Y si no es para mí?</summary><p>La compra es por Hotmart y tiene 7 días de garantía: si no es para ti, pides tu reembolso desde ahí.</p></details>
+  <details><summary>¿Cómo recibo el acceso?</summary><p>Al pagar, Hotmart te envía el acceso a tu correo.</p></details>
+  <a class="btn" href="#precio" style="margin-top:24px">Quiero mi oferta lista</a>
+</div></section>
+
+<footer class="nota">Mamá Factura · Yorbelis Martínez</footer>
+</body>
+</html>

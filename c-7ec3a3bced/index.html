@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de precio | Mamá Factura</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#304B5E;--sec:#C48324;--tit:#1F303D;--cla:#F1F1E6;--azu:#B6D1E8;--txt:#2B3640;--sua:#6B7680;--lin:#E3E6E8}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--txt);font:16px/1.5 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 20px 60px}
+h1,h2,h3{color:var(--tit);line-height:1.2;margin:0 0 10px}
+h1{font-size:26px;font-weight:800}
+.nota{font-size:14px;color:var(--sua)}
+.tag{display:inline-block;background:var(--pri);color:#fff;font-weight:800;padding:7px 14px;border-radius:12px;transform:rotate(-2deg);margin:0 0 16px}
+.tag i{font-style:normal;color:var(--sec)}
+.bloque{border:1px solid var(--lin);border-radius:16px;padding:16px;margin:14px 0}
+.bloque h3{display:flex;gap:10px;align-items:center;font-size:17px}
+.bloque h3 b{width:26px;height:26px;border-radius:50%;background:var(--sec);color:#fff;display:grid;place-items:center;font-size:14px;flex:none}
+label{display:block;font-weight:700;color:var(--tit);font-size:15px;margin:12px 0 4px}
+label span{font-weight:400;color:var(--sua)}
+input{width:100%;border:1.5px solid var(--lin);border-radius:12px;padding:12px;font:inherit;color:var(--txt)}
+input:focus{outline:none;border-color:var(--pri)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pre{position:relative}.pre input{padding-left:28px}.pre:before{content:"$";position:absolute;left:12px;top:12px;color:var(--sua)}
+.res{background:var(--pri);color:#fff;border-radius:18px;padding:20px;margin:18px 0;box-shadow:0 12px 30px rgba(31,48,61,.25)}
+.res .fila{display:flex;justify-content:space-between;align-items:baseline;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.15)}
+.res .fila:last-child{border:0}
+.res small{color:#DCE3E8}
+.res .grande{font-size:34px;font-weight:800;color:#fff}
+.res .med{font-size:20px;font-weight:800}
+.aviso{border-radius:12px;padding:12px 14px;font-size:15px;margin:10px 0}
+.ok{background:#E8F0E6;color:#2E5A2A}.alto{background:#FBF1E1;color:#7A4E0E}.bajo{background:#F9E6E2;color:#8A3324}
+.btn{display:block;width:100%;border:0;border-radius:14px;background:var(--sec);color:#fff;font-family:inherit;font-weight:800;font-size:17px;padding:16px;cursor:pointer}
+.como{font-size:14px;color:var(--sua);border-top:1px solid var(--lin);margin-top:24px;padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<div class="tag">Mamá <i>Factura</i> · Bono</div>
+<h1>Calculadora de precio</h1>
+<p class="nota">Llena lo que sepas. El precio se calcula mientras escribes. Nada de lo que pones aquí se guarda ni se envía.</p>
+
+<div class="bloque">
+  <h3><b>1</b>Tu oferta</h3>
+  <label for="que">¿Qué vendes? <span>(una entrega)</span></label>
+  <input id="que" placeholder="Ej.: una mesa de dulces para 20 niños">
+</div>
+
+<div class="bloque">
+  <h3><b>2</b>Lo que te cuesta cada entrega</h3>
+  <div class="dos">
+    <div><label for="mat">Materiales</label><div class="pre"><input id="mat" type="number" inputmode="decimal" min="0" placeholder="0"></div></div>
+    <div><label for="otros">Otros gastos</label><div class="pre"><input id="otros" type="number" inputmode="decimal" min="0" placeholder="0"></div></div>
+  </div>
+  <p class="nota" style="margin:6px 0 0">Otros gastos: transporte, empaque, la parte del internet o la luz, comisiones de cobro.</p>
+</div>
+
+<div class="bloque">
+  <h3><b>3</b>Tu tiempo vale</h3>
+  <div class="dos">
+    <div><label for="horas">Horas que te toma</label><input id="horas" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0"></div>
+    <div><label for="hora">Lo que quieres por hora</label><div class="pre"><input id="hora" type="number" inputmode="decimal" min="0" placeholder="0"></div></div>
+  </div>
+  <p class="nota" style="margin:6px 0 0">Cuenta todo: comprar, preparar, hacer, entregar y responder mensajes. Si no sabes cuánto pedir por hora, empieza por lo que pagarías tú a alguien por hacerlo.</p>
+  <label for="colchon">Colchón para imprevistos <span>(%)</span></label>
+  <input id="colchon" type="number" inputmode="decimal" min="0" max="100" value="15">
+</div>
+
+<div class="bloque">
+  <h3><b>4</b>Lo que cobran otras <span class="nota" style="font-weight:400">(opcional)</span></h3>
+  <div class="dos">
+    <div><label for="cmin">Lo más barato que viste</label><div class="pre"><input id="cmin" type="number" inputmode="decimal" min="0"></div></div>
+    <div><label for="cmax">Lo más caro que viste</label><div class="pre"><input id="cmax" type="number" inputmode="decimal" min="0"></div></div>
+  </div>
+  <label for="meta">Lo que quieres ganar al mes <span>(opcional)</span></label>
+  <div class="pre"><input id="meta" type="number" inputmode="decimal" min="0"></div>
+</div>
+
+<div class="res" id="res">
+  <div class="fila"><small>Tu precio sugerido</small><span class="grande" id="sug">$0</span></div>
+  <div class="fila"><small>Precio mínimo (no bajes de aquí)</small><span class="med" id="min">$0</span></div>
+  <div class="fila"><small>Lo que te queda por tu tiempo</small><span class="med" id="gan">$0</span></div>
+  <div class="fila" id="filaMeta" style="display:none"><small>Ventas al mes para tu meta</small><span class="med" id="ventas">0</span></div>
+</div>
+<div id="avisos"></div>
+<button class="btn" id="copiar">Copiar para mi plantilla</button>
+
+<div class="como">
+  <b>Cómo se calcula.</b> Precio mínimo = materiales + otros gastos + (horas × lo que quieres por hora). Precio sugerido = el mínimo más tu colchón, redondeado hacia arriba. Es un punto de partida para decidir, no una regla: en el paso 5 del método aprendes a ajustarlo y a defenderlo.
+</div>
+</main>
+<script>
+var $=function(i){return document.getElementById(i);};
+function n(i){var v=parseFloat(String($(i).value).replace(',','.'));return isFinite(v)&&v>0?v:0;}
+function dinero(x){return '$'+(Math.round(x*100)/100).toLocaleString('es',{minimumFractionDigits:x%1?2:0,maximumFractionDigits:2});}
+function redondea(x){ if(x<=0) return 0; var paso=x<20?1:(x<100?5:10); return Math.ceil(x/paso)*paso; }
+function calcular(){
+  var costos=n('mat')+n('otros'), tiempo=n('horas')*n('hora');
+  var minimo=costos+tiempo, sug=redondea(minimo*(1+n('colchon')/100));
+  var gan=sug-costos;
+  $('min').textContent=dinero(minimo); $('sug').textContent=dinero(sug); $('gan').textContent=dinero(gan);
+  var meta=n('meta'); $('filaMeta').style.display=meta&&gan>0?'flex':'none';
+  if(meta&&gan>0) $('ventas').textContent=Math.ceil(meta/gan);
+  var av='';
+  var a=n('cmin'), b=n('cmax');
+  if(sug>0 && (a||b)){
+    var lo=a||b, hi=b||a; if(lo>hi){var t=lo;lo=hi;hi=t;}
+    if(sug<lo) av+='<div class="aviso bajo">Tu precio queda por debajo de lo que cobran otras. Si lo bajas para competir, estás regalando tu tiempo: revisa tus horas antes de cambiarlo.</div>';
+    else if(sug>hi) av+='<div class="aviso alto">Tu precio queda por encima de lo que viste. Puede estar bien si tu oferta incluye más o es más cómoda: deja claro qué la hace distinta.</div>';
+    else av+='<div class="aviso ok">Tu precio está dentro de lo que se cobra hoy. Buena señal para empezar.</div>';
+  }
+  if(sug>0 && n('hora')===0) av+='<div class="aviso alto">Pusiste 0 por tu hora: así solo recuperas gastos. Tu tiempo también se cobra.</div>';
+  $('avisos').innerHTML=av;
+  return {sug:sug,minimo:minimo};
+}
+Array.prototype.forEach.call(document.querySelectorAll('input'),function(i){i.addEventListener('input',calcular);});
+$('copiar').onclick=function(){
+  var r=calcular(), b=this;
+  var t='Mi oferta: '+($('que').value.trim()||'(escribe qué vendes)')+'\nPrecio sugerido: '+dinero(r.sug)+'\nPrecio mínimo: '+dinero(r.minimo);
+  if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){b.textContent='¡Copiado!';setTimeout(function(){b.textContent='Copiar para mi plantilla';},1800);});}
+};
+calcular();
+</script>
+</body>
+</html>

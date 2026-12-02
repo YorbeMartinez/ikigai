@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test Ikigai gratis | Yorbelis Martínez</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#304B5E;--sec:#C48324;--tit:#1F303D;--cla:#F1F1E6;--azu:#B6D1E8;--txt:#2B3640;--sua:#6B7680;--lin:#E3E6E8}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--txt);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:20px 20px 48px}
+h1,h2,h3{color:var(--tit);line-height:1.2;margin:0 0 12px}
+h1{font-size:26px}h2{font-size:22px}h3{font-size:18px}
+p{margin:0 0 14px}
+.marca{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sua);margin-bottom:22px}
+.sello{width:34px;height:34px;border-radius:50%;background:var(--cla);display:grid;place-items:center;font-weight:700;color:#000;letter-spacing:0;text-transform:none;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 20px}
+.chip{border:1px solid var(--lin);border-radius:99px;padding:4px 12px;font-size:14px;color:var(--sua)}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--pri);color:#fff;font-family:inherit;font-weight:700;font-size:17px;line-height:1;padding:17px;cursor:pointer;text-align:center;text-decoration:none}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.sec{background:var(--sec)}
+.btn.lin{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.link{background:none;border:0;color:var(--sua);font:inherit;font-size:15px;padding:10px 0;cursor:pointer}
+.nota{font-size:14px;color:var(--sua)}
+.barra{height:4px;background:var(--lin);border-radius:4px;overflow:hidden;margin:2px 0 18px}
+.barra i{display:block;height:100%;background:var(--sec);transition:width .25s}
+.tag{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.tag b{width:10px;height:10px;border-radius:50%}
+.preg{font-size:21px;color:var(--tit);font-weight:700;line-height:1.3;margin-bottom:18px}
+textarea,input[type=text],input[type=tel],input[type=email]{width:100%;border:1.5px solid var(--lin);border-radius:12px;padding:14px;font:inherit;color:var(--txt);background:#fff}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pri)}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:6px}
+.escala button{border:1.5px solid var(--lin);background:#fff;border-radius:12px;padding:16px 0;font-family:inherit;font-weight:700;font-size:18px;line-height:1;color:var(--tit);cursor:pointer}
+.escala button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.extremos{display:flex;justify-content:space-between;font-size:13px;color:var(--sua);margin-bottom:22px}
+.opciones button{display:block;width:100%;text-align:left;border:1.5px solid var(--lin);background:#fff;border-radius:12px;padding:15px 16px;margin-bottom:8px;font:inherit;color:var(--txt);cursor:pointer}
+.opciones button.on{border-color:var(--pri);background:#F4F7F9;font-weight:700}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+label.campo{display:block;font-weight:700;color:var(--tit);margin:16px 0 6px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:15px;margin:18px 0}
+.check input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--pri)}
+.error{color:#A33A2A;font-size:14px;min-height:20px;margin:6px 0}
+.caja{border:1px solid var(--lin);border-radius:14px;padding:16px;margin:0 0 14px}
+.zona{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:6px}
+.nivel{font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.n3{background:#E8F0E6;color:#2E5A2A}.n2{background:#FBF1E1;color:#7A4E0E}.n1{background:#F1F1F1;color:#555}
+.diag{background:var(--pri);color:#fff;border-radius:14px;padding:20px;margin:0 0 18px}
+.diag h2{color:#fff}
+.frase{border-left:3px solid var(--sec);padding:4px 0 4px 14px;font-size:18px;color:var(--tit);margin:0 0 12px}
+.cita{color:var(--pri);font-weight:700}
+.circ{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--lin)}
+.circ>b{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}
+svg{display:block;max-width:100%;height:auto;margin:0 auto}
+.oculto{display:none!important}
+.fuerte{border-left:3px solid var(--azu);padding:2px 0 2px 14px;margin:0 0 12px}
+.aviso{background:#F4F7F9;border:1px solid #B6D1E8;border-radius:12px;padding:12px 14px;font-size:15px;margin:0 0 18px}
+</style>
+</head>
+<body>
+<main id="app"></main>
+
+
+<script>
+var C = {"CIRCULOS":{"amas":{"nombre":"Lo que amas","corto":"Lo que amas","color":"#C48324"},"buena":{"nombre":"En lo que eres buena","corto":"Eres buena","color":"#7FA6C6"},"mundo":{"nombre":"Lo que el mundo necesita","corto":"El mundo necesita","color":"#304B5E"},"pagar":{"nombre":"Por lo que te pueden pagar","corto":"Te pueden pagar","color":"#9A9384"}},"PREGUNTAS":[{"c":"amas","t":"abierta","q":"¿Qué actividad te hace perder la noción del tiempo, aunque nadie te pague?","ph":"Por ejemplo: decorar fiestas, cocinar, organizar la casa, dibujar..."},{"c":"amas","t":"escala","q":"Si tuviera una tarde libre, la usaría con gusto en eso."},{"c":"amas","t":"escala","q":"Hablar de ese tema me da energía, aunque esté cansada."},{"c":"buena","t":"abierta","q":"¿Qué te piden siempre los demás sin que lo ofrezcas?","ph":"Por ejemplo: que les ayudes con el cumpleaños, que les revises un texto..."},{"c":"buena","t":"escala","q":"Eso me sale bien y rápido, mientras a otras personas les cuesta."},{"c":"buena","t":"opcion","q":"En el último año, ¿cuántas personas te pidieron ayuda con eso?","o":["Ninguna","1 o 2","De 3 a 5","De 6 a 10","Más de 10"]},{"c":"mundo","t":"abierta","q":"¿Qué problema ves repetirse a tu alrededor que podrías ayudar a resolver?","ph":"Por ejemplo: mamás que no tienen tiempo de preparar loncheras..."},{"c":"mundo","t":"escala","q":"Conozco a varias personas que tienen ese problema hoy."},{"c":"mundo","t":"escala","q":"Ayudar con eso le haría la semana más fácil a alguien."},{"c":"pagar","t":"abierta","q":"¿Por qué cosas te han pagado ya y cuánto?","ph":"Si todavía nada, escribe «todavía nada». También cuenta un pago pequeño."},{"c":"pagar","t":"opcion","q":"¿Alguien te ha pagado con dinero por algo que sabes hacer?","o":["Nunca","Una vez","Algunas veces","Con frecuencia","Es mi ingreso habitual"]},{"c":"pagar","t":"escala","q":"Sé de personas o negocios que hoy pagan por algo parecido a lo que yo haría."}],"NIVELES":{"1":"Por construir","2":"En camino","3":"Fuerte"},"ZONAS":{"pasion":{"nombre":"Pasión","une":"Lo que amas + en lo que eres buena","a":"amas","b":"buena","t":{"1":"Todavía no se cruzan con claridad. Mira lo que te piden los demás: a veces la habilidad está escondida ahí.","2":"Lo disfrutas o te sale bien, pero todavía no las dos cosas con la misma fuerza.","3":"Aquí hay algo tuyo de verdad: lo disfrutas y te sale bien."}},"mision":{"nombre":"Misión","une":"Lo que amas + lo que el mundo necesita","a":"amas","b":"mundo","t":{"1":"Todavía no ves a quién le sirve lo que disfrutas. Es lo primero que conviene aclarar.","2":"Hay un hilo entre lo que te gusta y lo que otros necesitan; falta hacerlo más concreto.","3":"Lo que te gusta conecta con un problema real que ves a tu alrededor."}},"vocacion":{"nombre":"Vocación","une":"Lo que el mundo necesita + por lo que te pueden pagar","a":"mundo","b":"pagar","t":{"1":"Falta conectar el problema que ves con alguien dispuesto a pagar por la solución.","2":"Hay necesidad, pero todavía no está claro quién pagaría ni cuánto.","3":"Hay una necesidad y hay quien paga por resolverla."}},"profesion":{"nombre":"Profesión","une":"En lo que eres buena + por lo que te pueden pagar","a":"buena","b":"pagar","t":{"1":"Todavía no hay señales de pago por lo que haces bien. Es normal al empezar.","2":"Lo haces bien, pero cobrar por eso todavía no es algo habitual.","3":"Sabes hacerlo y ya hay señales de que se paga."}}},"DIAGNOSTICOS":{"mundo":{"titulo":"Satisfacción, pero sensación de no ser útil","t":"Disfrutas, lo haces bien y podría pagarse, pero no ves con claridad a quién le resuelves algo. El siguiente paso es elegir a una persona concreta y su problema."},"pagar":{"titulo":"Plenitud, pero sin rentabilidad","t":"Te gusta, te sale bien y ayuda a otros, pero todavía no se convierte en ingreso. Casi siempre falta definir qué ofreces exactamente, a quién y a qué precio."},"buena":{"titulo":"Emoción, pero incertidumbre","t":"Hay ganas, hay necesidad y hay quien paga, pero todavía no sientes que lo dominas. El siguiente paso es practicar con pocas personas y ordenar cómo lo haces."},"amas":{"titulo":"Comodidad, pero sensación de vacío","t":"Sabes hacerlo, se necesita y se paga, pero no te llena. Antes de venderlo, vale la pena preguntarte si quieres hacerlo por años."},"ninguno":{"titulo":"Tus cuatro círculos se tocan","t":"Lo disfrutas, lo haces bien, se necesita y hay señales de pago. En este punto lo que suele faltar es ordenar la oferta: qué entregas, a quién y a qué precio, y comunicarlo."}},"FORTALEZAS":{"amas":"Tienes algo que te apasiona de verdad: «{x}». Esa energía se nota cuando hablas de ello, y es lo que hace que otras personas confíen en ti.","buena":"Ya tienes una habilidad reconocida: te piden «{x}» sin que lo ofrezcas. Que otros te busquen por algo no le pasa a todo el mundo.","buenaMuchos":" Y no es una sola persona: en el último año fueron {n}.","mundo":"Ves un problema real a tu alrededor: «{x}». Saber nombrarlo te pone por delante de quien solo tiene ganas.","pagarSi":"Ya cobraste por lo que sabes: «{x}». Eso es la prueba de que tu trabajo tiene valor para alguien más.","pagarNo":"Ya sabes que hay quien paga por algo parecido a lo que harías. El mercado existe; falta que te encuentre.","amasSuave":"Hay algo que disfrutas: «{x}». Lo que te gusta es el mejor punto de partida, porque es lo que vas a sostener en el tiempo.","buenaSuave":"Ya sabes nombrar algo que te sale: «{x}». Ponerle nombre es el primer paso para que otras personas también lo vean.","mundoSuave":"Ya miras a tu alrededor buscando a quién ayudar: «{x}». Esa mirada es la base de cualquier oferta.","cierre":"Y diste un paso que muchas posponen por años: sentarte a mirarte con honestidad."},"FRASE_YORBELIS":"Ayudo a mujeres con habilidades o buenos productos a convertir sus ideas en ingresos: ordeno su proceso, les enseño a comunicarlo con IA y las acompaño hasta que lo ejecutan.","OFERTA":{"titulo":"¿Y ahora qué vendo, a quién y a qué precio?","texto":"«Mamá Factura» es para hacer brillar lo que ya tienes. Es un método de 7 pasos que empieza donde termina este test: defines qué vender, a quién y a qué precio, para salir con una oferta clara que puedas mostrar con orgullo.","boton":"Quiero mi oferta","botonCorto":"Quiero mi oferta","puente":"Lo que ya tienes merece brillar. Mira cómo «Mamá Factura» te ayuda a definir qué vender, a quién y a qué precio."}};
+var API = 'https://script.google.com/macros/s/AKfycbw-4oX9RxoLfSY0miyczhisVwavZ3yaQKWB-puYmQElspaJehUbHFzKyEOHNt-1IrE/exec';
+var CIRCULOS = C.CIRCULOS, PREGUNTAS = C.PREGUNTAS;
+var ESC = ['Nada de acuerdo','Totalmente de acuerdo'];
+
+var S = {paso:-1, r:new Array(PREGUNTAS.length).fill(''), nombre:'', correo:'', tel:'', acepta:false, origen:''};
+var app = document.getElementById('app');
+
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+
+// Diagrama propio: cuatro círculos en rombo; la opacidad de cada uno sigue su puntaje.
+function diagrama(p, k){
+  // Diagrama propio: cuatro círculos en rombo. Con resultado, cada círculo lleva sus palabras clave y su intensidad sigue su nivel.
+  var c=[['amas',160,100],['mundo',220,160],['pagar',160,220],['buena',100,160]];
+  var s='<svg viewBox="-46 -8 412 340" width="412" height="340" role="img" aria-label="Diagrama de los cuatro círculos del Ikigai">';
+  c.forEach(function(q){
+    var op=p?(0.10+0.38*p[q[0]]/100):0.16;
+    s+='<circle cx="'+q[1]+'" cy="'+q[2]+'" r="76" fill="'+CIRCULOS[q[0]].color+'" fill-opacity="'+op.toFixed(2)+'" stroke="'+CIRCULOS[q[0]].color+'" stroke-width="1.5"/>';
+  });
+  var t='font-family="DM Sans,system-ui,sans-serif" text-anchor="middle"';
+  function txt(x,y,size,w,col,str){ return '<text x="'+x+'" y="'+y+'" '+t+' font-size="'+size+'" font-weight="'+w+'" fill="'+col+'">'+esc(str)+'</text>'; }
+  // Los nombres van FUERA de los círculos (no chocan con las líneas); las palabras clave, dentro.
+  // [x del nombre, y del nombre, líneas del nombre, x de la clave, y de la primera clave]
+  var L={amas:[160,12,['Lo que amas'],160,54], pagar:[160,322,['Te pueden pagar'],160,250], buena:[-10,154,['Eres','buena'],62,160], mundo:[330,154,['El mundo','necesita'],258,160]};
+  Object.keys(L).forEach(function(q){
+    var a=L[q];
+    a[2].forEach(function(n,i){ s+=txt(a[0], a[1]+i*13, 11.5, 700, '#1F303D', n); });
+    if(k) k[q].forEach(function(w,i){ s+=txt(a[3], a[4]+i*14, 11.5, 700, '#1F303D', w); });
+  });
+  [['Pasión',118,118],['Misión',202,118],['Vocación',202,208],['Profesión',118,208]].forEach(function(z){ s+=txt(z[1],z[2],10.5,400,'#304B5E',z[0]); });
+  s+='<circle cx="160" cy="160" r="17" fill="#fff" stroke="#C48324" stroke-width="1.5"/>'+txt(160,164,10,700,'#C48324','Ikigai');
+  return s+'</svg>';
+}
+
+function marca(){return '<div class="marca"><span class="sello">ym</span>Yorbelis Martínez</div>';}
+
+function inicio(){
+  app.innerHTML = marca()+
+    '<h1>Test Ikigai: dónde se cruza lo que ya sabes hacer con lo que alguien pagaría</h1>'+
+    '<p>Para mamás con habilidades que todavía no cobran por ellas. Responde con calma y con la verdad: el resultado sale solo de lo que tú contestas.</p>'+
+    '<div class="chips"><span class="chip">12 preguntas</span><span class="chip">Unos 6 minutos</span><span class="chip">Gratis</span></div>'+
+    '<div style="max-width:240px;margin:0 auto">'+diagrama(null)+'</div>'+
+    '<p style="margin-top:14px">Vas a ver cuál de tus cuatro círculos está fuerte, cuál falta y tu frase Ikigai en borrador. Te llega también a tu correo.</p>'+
+    '<button class="btn" id="ir">Empezar el test</button>';
+  document.getElementById('ir').onclick=function(){S.paso=0;pregunta();};
+}
+
+function pregunta(){
+  var i=S.paso, p=PREGUNTAS[i], K=CIRCULOS[p.c], v=S.r[i];
+  var h=marca()+'<div class="barra"><i style="width:'+Math.round(i/PREGUNTAS.length*100)+'%"></i></div>'+
+    '<div class="tag" style="color:'+K.color+'"><b style="background:'+K.color+'"></b>'+K.nombre+' · '+(i+1)+' de '+PREGUNTAS.length+'</div>'+
+    '<div class="preg">'+esc(p.q)+'</div>';
+  if(p.t==='abierta'){
+    h+='<textarea id="txt" maxlength="400" placeholder="'+esc(p.ph)+'">'+esc(v)+'</textarea><div class="error" id="err"></div>'+
+       '<button class="btn" id="sig">Siguiente</button>';
+  } else if(p.t==='escala'){
+    h+='<div class="escala">';
+    for(var n=1;n<=5;n++) h+='<button data-v="'+n+'" class="'+(String(v)===String(n)?'on':'')+'" aria-label="'+n+' de 5">'+n+'</button>';
+    h+='</div><div class="extremos"><span>'+ESC[0]+'</span><span>'+ESC[1]+'</span></div>';
+  } else {
+    h+='<div class="opciones">';
+    p.o.forEach(function(o,k){h+='<button data-v="'+(k+1)+'" class="'+(String(v)===String(k+1)?'on':'')+'">'+esc(o)+'</button>';});
+    h+='</div>';
+  }
+  h+='<div class="pie"><button class="link" id="atras">‹ Atrás</button><span class="nota">Tus respuestas son privadas</span></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  document.getElementById('atras').onclick=function(){ if(S.paso===0){S.paso=-1;inicio();} else {S.paso--;pregunta();} };
+  if(p.t==='abierta'){
+    var ta=document.getElementById('txt');
+    document.getElementById('sig').onclick=function(){
+      var t=ta.value.trim();
+      if(t.length<3){document.getElementById('err').textContent='Escribe algo corto, aunque sea una frase.';return;}
+      S.r[i]=t; avanzar();
+    };
+  } else {
+    Array.prototype.forEach.call(app.querySelectorAll('[data-v]'),function(b){
+      b.onclick=function(){
+        Array.prototype.forEach.call(app.querySelectorAll('[data-v]'),function(x){x.classList.remove('on');});
+        b.classList.add('on'); S.r[i]=Number(b.getAttribute('data-v')); setTimeout(avanzar,180);
+      };
+    });
+  }
+}
+function avanzar(){ S.paso++; if(S.paso<PREGUNTAS.length) pregunta(); else datos(); }
+
+function datos(){
+  app.innerHTML=marca()+'<div class="barra"><i style="width:100%"></i></div>'+
+    '<h2>Tu resultado está listo</h2><p>Lo ves aquí en un momento y te envío una copia a tu correo para que la guardes.</p>'+
+    '<label class="campo" for="nom">Tu nombre</label><input type="text" id="nom" maxlength="80" autocomplete="given-name" value="'+esc(S.nombre)+'">'+
+    '<label class="campo" for="cor">Tu correo</label><input type="email" id="cor" maxlength="120" autocomplete="email" inputmode="email" placeholder="tunombre@gmail.com" value="'+esc(S.correo)+'">'+
+    '<label class="campo" for="tel">Tu WhatsApp <span class="nota" style="font-weight:400">(opcional)</span></label><input type="tel" id="tel" maxlength="20" autocomplete="tel" placeholder="+507 6000 0000" value="'+esc(S.tel)+'">'+
+    '<label class="check"><input type="checkbox" id="ok" '+(S.acepta?'checked':'')+'> <span>Acepto que Yorbelis me escriba sobre mi resultado. Nada de cadenas ni spam.</span></label>'+
+    '<div class="error" id="err"></div><button class="btn sec" id="ver">Ver mi resultado</button>'+
+    '<div class="pie"><button class="link" id="atras">‹ Atrás</button><span></span></div>';
+  document.getElementById('atras').onclick=function(){S.paso=PREGUNTAS.length-1;pregunta();};
+  document.getElementById('ver').onclick=enviar;
+}
+
+function enviar(){
+  var err=document.getElementById('err'), btn=document.getElementById('ver');
+  S.nombre=document.getElementById('nom').value.trim();
+  S.correo=document.getElementById('cor').value.trim();
+  S.tel=document.getElementById('tel').value.trim();
+  S.acepta=document.getElementById('ok').checked;
+  var dig=S.tel.replace(/\D/g,'');
+  if(S.nombre.length<2){err.textContent='Escribe tu nombre.';return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(S.correo)){err.textContent='Revisa tu correo: así te llega tu resultado.';return;}
+  if(dig && (dig.length<8||dig.length>15)){err.textContent='Revisa tu WhatsApp, con el código de país, o déjalo vacío.';return;}
+  err.textContent=''; btn.disabled=true; btn.textContent='Preparando tu resultado...';
+  function fallo(){ btn.disabled=false; btn.textContent='Ver mi resultado'; err.textContent='No se pudo preparar. Revisa tu conexión e inténtalo otra vez.'; }
+  try {
+    fetch(API, {method:'POST', credentials:'omit', redirect:'follow', body: JSON.stringify({nombre:S.nombre, correo:S.correo, whatsapp:dig, acepta:S.acepta, respuestas:S.r, origen:S.origen})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){ if(j && j.ok) resultado(j.resultado); else fallo(); })
+      .catch(fallo);
+  } catch(e) { fallo(); }
+}
+
+function resultado(R){
+  var nom=esc(S.nombre.split(' ')[0]);
+  var h=marca();
+  if(R.correoEnviado) h+='<div class="aviso">📩 Te envié una copia a <b>'+esc(S.correo)+'</b>. Si no la ves en unos minutos, revisa tu carpeta de <b>spam</b> o <b>promociones</b> y márcala como «no es spam».</div>';
+  h+='<h1>'+nom+', este es tu Ikigai hoy</h1>'+diagrama(R.p, R.claves)+'<div style="margin:16px 0 22px">';
+  ['amas','buena','mundo','pagar'].forEach(function(c){
+    var nv=R.niveles[c];
+    h+='<div class="circ"><b style="background:'+CIRCULOS[c].color+'"></b><div style="flex:1"><div class="zona" style="margin:0"><span class="nota">'+esc(CIRCULOS[c].nombre)+'</span><span class="nivel n'+nv.n+'">'+esc(nv.nivel)+'</span></div><div style="font-weight:700;color:var(--tit)">'+esc(R.claves[c].join(' · '))+'</div></div></div>';
+  });
+  h+='</div>';
+  h+='<h2>Lo que ya tienes a favor</h2><div style="margin:0 0 22px">';
+  R.fortalezas.forEach(function(t){ h+='<p class="fuerte">'+esc(t)+'</p>'; });
+  h+='</div>';
+  h+='<div class="diag"><div class="nota" style="color:#B6D1E8;margin-bottom:6px">Tu diagnóstico</div><h2>'+esc(R.diagnostico.titulo)+'</h2><p style="margin:0">'+esc(R.diagnostico.t)+'</p></div>';
+  h+='<p class="nota" style="margin:-6px 0 8px">'+esc(C.OFERTA.puente)+'</p><a class="btn sec" style="margin-bottom:26px" href="'+esc(R.linkOferta)+'" target="_blank" rel="noopener">'+esc(C.OFERTA.botonCorto)+'</a>';
+  h+='<h2>Tus cuatro zonas</h2>';
+  ['pasion','mision','vocacion','profesion'].forEach(function(k){
+    var z=R.zonas[k];
+    h+='<div class="caja"><div class="zona"><h3 style="margin:0">'+esc(z.nombre)+'</h3><span class="nivel n'+z.n+'">'+esc(z.nivel)+'</span></div>'+
+       '<div class="nota" style="margin-bottom:8px">'+esc(z.une)+'</div><p style="margin:0">'+esc(z.texto)+'</p></div>';
+  });
+  var E=R.escrito;
+  h+='<div class="caja"><h3>Lo que tú escribiste</h3>'+
+     '<p>Pierdes la noción del tiempo con: <span class="cita">'+esc(E.amas)+'</span></p>'+
+     '<p>Te piden sin que lo ofrezcas: <span class="cita">'+esc(E.buena)+'</span></p>'+
+     '<p>El problema que ves repetirse: <span class="cita">'+esc(E.mundo)+'</span></p>'+
+     '<p style="margin:0">'+(R.pagado?'Ya te han pagado por: <span class="cita">'+esc(E.pagar)+'</span>. Eso es una señal real: alguien ya decidió pagarte.':'Todavía nadie te ha pagado por lo que sabes hacer. Es el punto de partida de casi todas, no un defecto.')+'</p></div>';
+  h+='<h2>Tu frase Ikigai, en borrador</h2><div class="frase">'+esc(R.frase)+'</div>'+
+     '<p class="nota">Léela en voz alta y cambia las comillas por tus palabras. Así quedó la mía después de hacer este mismo ejercicio: «'+esc(C.FRASE_YORBELIS)+'»</p>'+
+     '<button class="btn lin" id="copiar" style="margin-bottom:26px">Copiar mi frase</button>';
+  h+='<div class="caja" style="border-color:var(--sec)"><h2>'+esc(C.OFERTA.titulo)+'</h2>'+
+     '<p>'+esc(C.OFERTA.texto)+'</p>'+
+     '<a class="btn sec" href="'+esc(R.linkOferta)+'" target="_blank" rel="noopener">'+esc(C.OFERTA.boton)+'</a></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  document.getElementById('copiar').onclick=function(){
+    var b=this;
+    if(navigator.clipboard){navigator.clipboard.writeText(R.frase).then(function(){b.textContent='¡Copiada!';},function(){});}
+  };
+}
+
+// Origen de la visita (por ejemplo ?utm_source=meta en el enlace del anuncio).
+try { var q=new URLSearchParams(location.search); S.origen=[q.get('utm_source'),q.get('utm_campaign'),q.get('fbclid')?'fbclid':''].filter(Boolean).join(' | '); } catch(e) {}
+inicio();
+</script>
+</body>
+</html>
