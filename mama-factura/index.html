@@ -112,9 +112,9 @@ footer{padding:30px 0 50px;text-align:center}
   <div class="logo"><span class="chispa">✦</span><span class="tag">Mamá <i>Factura</i></span><span class="con">con Yorbelis Martínez</span></div>
   <h1>De talento a <span class="marca-txt">oferta lista</span> para vender</h1>
   <p class="sub">sin adivinar qué vender ni cuánto cobrar</p>
-  <p>Para mamás con habilidades que todavía no cobran por ellas. Te llevo del punto A al punto B con un proceso guiado, corto y grabado, para avanzar desde casa con tu bebé cerca.</p>
-  <a class="btn" href="#precio">Únete por $47</a>
-  <p class="fecha">Inscripciones abiertas desde el martes 8 de diciembre.<br><b>Precio para las primeras 20 alumnas.</b> Después sube a $197.</p>
+  <p><b>Empiezo donde estás, lo ordeno contigo y pongo la IA a trabajar para ti.</b> Para mamás con habilidades que todavía no cobran por ellas. Este es el primer tramo del camino, de tu Ikigai a tu oferta lista, con un proceso guiado, corto y grabado, para avanzar desde casa con tu bebé cerca.</p>
+  <a class="btn" href="#precio">Quiero mi lugar de fundadora</a>
+  <p class="fecha">Entras hoy al Módulo 0 de arranque; los módulos 1 y 2 abren en enero de 2027.<br><b>Precio de fundadoras para las primeras 30: $47.</b> Después sube a $197.</p>
 
   <div class="mock">
     <div class="cab"><b>Mi plantilla de oferta</b><span class="pill">Lista ✓</span></div>
@@ -136,6 +136,7 @@ footer{padding:30px 0 50px;text-align:center}
     <div class="b">«Tengo mi oferta escrita y lista para vender»</div>
   </div>
   <div class="antes"><b>Antes, gratis:</b> el test Ikigai te dice dónde estás. Mamá Factura empieza justo ahí y te lleva hasta tu oferta.</div>
+  <div class="antes"><b>El camino completo, de tu Ikigai a tu primera factura, con el Método VISTA (Ver, Identificar, Sistematizar, Transparentar, Automatizar):</b> 1) Tu enfoque y tu oferta (Ver, Identificar y Sistematizar), que es este curso. 2) Tu cobro (Transparentar): cotizar y pedir tu pago con claridad. 3) Tu IA (Automatizar): tu asistente trabajando en tu día a día. Las etapas 2 y 3 las estoy preparando y se suman a este mismo curso. Si entras ahora, con el precio de las primeras alumnas, las recibes sin pagar más.</div>
   <div class="mod">Módulo 1 · Tu enfoque</div>
   <div class="paso"><div class="num">01</div><div><h3>Del resultado a una decisión</h3><p>Eliges el talento con el que vas a empezar, y dejas los demás para después.</p></div></div>
   <div class="paso"><div class="num">02</div><div><h3>Tu clienta</h3><p>Una persona concreta y su problema, no «todo el mundo».</p></div></div>
@@ -242,12 +243,23 @@ footer{padding:30px 0 50px;text-align:center}
       <li>Bono 2: Guía «Crea tu contenido con IA, con bebé en casa»</li>
       <li>Grabado y corto: lo ves desde el celular</li>
     </ul>
-    <p class="nota" style="margin:0;font-weight:700;color:var(--sec)">Precio para las primeras 20 alumnas</p>
+    <p class="nota" style="margin:0;font-weight:700;color:var(--sec)">Precio de fundadoras: las primeras 30</p>
     <div class="cifra">$47</div>
     <p class="nota">Pago único · Después sube a $197</p>
-    <p class="cupos">Quedan <b>20</b> lugares a $47</p>
-    <a class="btn" href="https://wa.me/50766284565?text=Hola%20Yorbelis%2C%20quiero%20comprar%20%C2%ABMam%C3%A1%20Factura%C2%BB." target="_blank" rel="noopener">Comprar Mamá Factura</a>
-    <p class="nota" style="margin:14px 0 0">Pago seguro en Hotmart · 7 días de garantía</p>
+    <a class="btn" href="https://pay.hotmart.com/M108926970J?off=nf75s9h1" style="display:block;text-align:center;margin:14px 0 6px">Quiero mi lugar de fundadora</a>
+    <p class="nota" style="margin:0 0 6px">Con PayPal pagas exactamente $47 USD. Con tarjeta, Hotmart puede mostrarlo en balboas (unos B/. 50) por su conversión de moneda.</p>
+    <p class="cupos"><b id="tot">0</b> de 30 lugares de fundadoras ya apartados</p>
+    <form id="lista" onsubmit="return anotar(event)" style="text-align:left;margin-top:14px">
+      <input id="l-nombre" placeholder="Tu nombre" autocomplete="given-name" style="width:100%;box-sizing:border-box;padding:13px;margin:0 0 10px;border:1px solid var(--lin);border-radius:12px;font:inherit">
+      <input id="l-correo" type="email" placeholder="Tu correo" autocomplete="email" style="width:100%;box-sizing:border-box;padding:13px;margin:0 0 10px;border:1px solid var(--lin);border-radius:12px;font:inherit">
+      <input id="l-wa" type="tel" placeholder="Tu WhatsApp (opcional)" autocomplete="tel" style="width:100%;box-sizing:border-box;padding:13px;margin:0 0 10px;border:1px solid var(--lin);border-radius:12px;font:inherit">
+      <input id="l-web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+      <label style="display:flex;gap:8px;align-items:flex-start;font-size:14px;margin:0 0 12px"><input id="l-mostrar" type="checkbox" style="margin-top:3px"> Mostrar mi primer nombre en la lista (tu correo y tu WhatsApp nunca se muestran)</label>
+      <button class="btn" type="submit" id="l-btn" style="width:100%;border:0;cursor:pointer">Entrar a la lista de fundadoras</button>
+      <p id="l-msg" class="nota" style="margin:10px 0 0" role="status"></p>
+    </form>
+    <div id="l-lista" style="margin-top:14px;text-align:center"></div>
+    <p class="nota" style="margin:14px 0 0">¿Prefieres esperar? Anótate en la lista: no pagas nada y te aviso cuando abran los módulos 1 y 2 en enero, y ahí decides. Pago seguro en Hotmart · 7 días de garantía.</p>
     <p style="margin:14px 0 0;font-weight:700;color:var(--pri)">✦ Y una sorpresa para quienes terminen su oferta. Te la cuento adentro.</p>
   </div>
 </div></section>
@@ -268,11 +280,47 @@ footer{padding:30px 0 50px;text-align:center}
   <details><summary>¿Y si mi idea no sirve?</summary><p>El test te muestra tus opciones y el módulo 1 te ayuda a elegir con cuál sí vale la pena empezar, antes de vender.</p></details>
   <details><summary>No tengo mucho tiempo.</summary><p>Los módulos son cortos y grabados: los ves cuando puedas, desde el celular.</p></details>
   <details><summary>¿Y si no es para mí?</summary><p>La compra es por Hotmart y tiene 7 días de garantía: si no es para ti, pides tu reembolso desde ahí.</p></details>
-  <details><summary>¿El precio va a subir?</summary><p>Sí. $47 es el precio para las primeras 20 alumnas. Cuando se completen, Mamá Factura pasa a $197. Si entras ahora, pagas $47 una sola vez y no pagas nada más.</p></details>
+  <details><summary>¿El precio va a subir?</summary><p>Sí. $47 es el precio para las primeras 30 alumnas. Cuando se completen, Mamá Factura pasa a $197. Si entras ahora, pagas $47 una sola vez y no pagas nada más.</p></details>
   <details><summary>¿Cómo recibo el acceso?</summary><p>Al pagar, Hotmart te envía el acceso a tu correo.</p></details>
   <a class="btn" href="#precio" style="margin-top:24px">Quiero mi oferta lista</a>
 </div></section>
 
 <footer class="nota">Mamá Factura · Yorbelis Martínez</footer>
+<script>
+(function(){
+  var NOMBRES = [];
+  var API = 'https://script.google.com/macros/s/AKfycbw-4oX9RxoLfSY0miyczhisVwavZ3yaQKWB-puYmQElspaJehUbHFzKyEOHNt-1IrE/exec';
+  function pintar(ns, total){
+    var d = document.getElementById('l-lista'); d.textContent = '';
+    if (total != null) document.getElementById('tot').textContent = total;
+    if (!ns || !ns.length) return;
+    var t = document.createElement('p'); t.className = 'nota'; t.style.margin = '0 0 6px'; t.textContent = 'Ya están en la lista:'; d.appendChild(t);
+    var p = document.createElement('p'); p.style.cssText = 'margin:0;font-weight:700'; p.textContent = ns.join(' · '); d.appendChild(p);
+  }
+  pintar(NOMBRES, null);
+  try { fetch(API + '?p=lista', {credentials:'omit'}).then(function(r){ return r.json(); }).then(function(j){ if (j) pintar(j.nombres, j.total); }).catch(function(){}); } catch (e) {}
+  window.anotar = function(ev){
+    ev.preventDefault();
+    var m = document.getElementById('l-msg'), b = document.getElementById('l-btn');
+    var nombre = document.getElementById('l-nombre').value.trim(), correo = document.getElementById('l-correo').value.trim();
+    if (nombre.length < 2) { m.textContent = 'Escribe tu nombre.'; return false; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(correo)) { m.textContent = 'Revisa tu correo.'; return false; }
+    b.disabled = true; m.textContent = 'Anotándote...';
+    var origen = ''; try { var q = new URLSearchParams(window.top.location.search); origen = [q.get('utm_source'), q.get('utm_campaign')].filter(Boolean).join(' | '); } catch (e) {}
+    fetch(API, {method:'POST', credentials:'omit', redirect:'follow', body: JSON.stringify({accion:'anotar', nombre: nombre, correo: correo, whatsapp: document.getElementById('l-wa').value, mostrar: document.getElementById('l-mostrar').checked, web: document.getElementById('l-web').value, origen: origen})})
+      .then(function(r){ return r.json(); })
+      .then(function(j){
+        if (!(j && j.ok)) throw new Error('no');
+        var r = j.resultado || {};
+        document.getElementById('lista').style.display = 'none';
+        m.style.cssText = 'font-weight:700;color:var(--pri);text-align:center'; m.textContent = 'Listo, ya estás en la lista de fundadoras. Te escribo cuando abran los módulos 1 y 2.';
+        document.getElementById('lista').parentNode.insertBefore(m, document.getElementById('l-lista'));
+        pintar(r.nombres, r.total);
+      })
+      .catch(function(){ b.disabled = false; m.textContent = 'No pude anotarte. Intenta de nuevo o escríbeme por WhatsApp.'; });
+    return false;
+  };
+})();
+</script>
 </body>
 </html>
