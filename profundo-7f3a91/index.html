@@ -203,7 +203,7 @@ function resultado(){
   h+='<div class="caja"><b>Tu miedo, con nombre:</b> <span class="cita">«'+esc(resumen(m))+'»</span><p class="nota" style="margin:8px 0 0">Haz tu balanza: este miedo de un lado y tus ganas del otro. Léelas en voz alta.</p></div>';
   h+='<p><b>Sigue con el módulo 1 de Mamá Factura.</b> Lo que escribiste aquí es el punto de partida de tu enfoque y de tu oferta.</p>';
   h+='<div class="caja"><span id="estado" class="nota" style="color:var(--txt)"></span><button class="link" onclick="mandar()">Enviarme una copia actualizada (con mi enfoque editado)</button></div>';
-  h+='<button class="btn" onclick="copiar()">Copiar mi resultado</button><button class="btn lin" onclick="window.print()">Guardar como PDF</button>';
+  h+='<button class="btn" onclick="copiar()">Copiar mi resultado</button><button class="btn lin" onclick="guardarPdf()">Guardar como PDF</button><div class="nota" id="pdfn" style="margin:-2px 0 10px"></div>';
   h+='<div class="pie"><button class="link" onclick="S.fin=false;S.i=P.length;render()">← Cambiar mis respuestas</button><button class="link" onclick="reiniciar()">Empezar de nuevo</button></div>';
   app.innerHTML=h; window.scrollTo(0,0); estado();
 }
@@ -222,6 +222,56 @@ function texto(){
 function copiar(){
   var t=texto();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert('Copiado. Pégalo en tus notas.')},function(){prompt('Copia tu resultado:',t)});
+}
+// PDF propio (sin librerías), para que funcione también en el iPhone y dentro de apps, donde window.print no hace nada.
+var CP={'…':133,'‘':145,'’':146,'“':147,'”':148,'•':149,'€':128};
+function pdfEsc(t){var o='';for(var i=0;i<t.length;i++){var ch=t[i],c=t.charCodeAt(i);
+  if(CP[ch])c=CP[ch];else if(c>255)c=63;
+  if(ch==='\\'||ch==='('||ch===')')o+='\\'+ch;else if(c<32||c>126)o+='\\'+('00'+c.toString(8)).slice(-3);else o+=ch}return o}
+function envolver(t,n){var out=[];t.split('\n').forEach(function(l){
+  if(!l.trim()){out.push('');return}
+  var ind=(l.match(/^\s*/)[0]).length, pre=new Array(ind+1).join(' '), pal=l.trim().split(/\s+/), cur=pre;
+  pal.forEach(function(w){if((cur+w).length>n&&cur.trim()){out.push(cur.replace(/\s+$/,''));cur=pre+w+' '}else cur+=w+' '});
+  out.push(cur.replace(/\s+$/,''))});return out}
+function armarPdf(titulo,t){
+  var L=envolver(t,88),porPag=50,pags=[];
+  for(var i=0;i<L.length;i+=porPag)pags.push(L.slice(i,i+porPag));
+  var obj=[];obj[1]='<< /Type /Catalog /Pages 2 0 R >>';
+  var kids=[];obj[3]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>';
+  obj[4]='<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>';
+  var n=5;
+  pags.forEach(function(pl,pi){
+    var primero=pi===0,c;
+    if(primero)c='BT\n/F2 16 Tf 56 790 Td ('+pdfEsc(titulo)+') Tj\nET\nBT\n/F1 11 Tf 14 TL 56 756 Td\n';
+    else c='BT\n/F1 11 Tf 14 TL 56 790 Td\n';
+    pl.forEach(function(l){
+      var neg=l.trim()&&l.trim().length>3&&l.trim()===l.trim().toUpperCase()&&/[A-ZÁÉÍÓÚÑ]/.test(l);
+      c+=(neg?'/F2 11 Tf\n':'/F1 11 Tf\n')+'('+pdfEsc(l)+') Tj T*\n'});
+    c+='ET';
+    var cid=n+1;obj[n]='<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cid+' 0 R >>';
+    obj[cid]='<< /Length '+c.length+' >>\nstream\n'+c+'\nendstream';kids.push(n+' 0 R');n+=2});
+  obj[2]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';
+  var out='%PDF-1.4\n',off=[];
+  for(var i=1;i<obj.length;i++){off[i]=out.length;out+=i+' 0 obj\n'+obj[i]+'\nendobj\n'}
+  var x=out.length;out+='xref\n0 '+obj.length+'\n0000000000 65535 f \n';
+  for(var i=1;i<obj.length;i++)out+=('0000000000'+off[i]).slice(-10)+' 00000 n \n';
+  out+='trailer\n<< /Size '+obj.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF';
+  var u=new Uint8Array(out.length);for(var i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;
+  return new Blob([u],{type:'application/pdf'});
+}
+function guardarPdf(){
+  var nota=document.getElementById('pdfn'),nom='Mi-Ikigai-a-profundidad.pdf';
+  try{
+    var blob=armarPdf('Mi Ikigai a profundidad',texto().replace(/^MI IKIGAI A PROFUNDIDAD\n\n/,''));
+    var f=new File([blob],nom,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){
+      navigator.share({files:[f],title:'Mi Ikigai a profundidad'}).catch(function(e){if(e&&e.name!=='AbortError')descargar(blob,nom,nota)});
+    } else descargar(blob,nom,nota);
+  }catch(e){nota.textContent='No pude crear el PDF aquí. Toca «Copiar mi resultado» o usa el correo que te envié.'}
+}
+function descargar(blob,nom,nota){
+  var url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=nom;document.body.appendChild(a);a.click();a.remove();
+  nota.innerHTML='Si no se descargó, <a href="'+url+'" target="_blank" rel="noopener">toca aquí para abrir el PDF</a>. También te llegó por correo.';
 }
 function reiniciar(){if(confirm('Se borran tus respuestas de este dispositivo. ¿Empezar de nuevo?')){localStorage.removeItem(K);S={i:-1,r:P.map(function(){return ''}),c:{},e:{},fin:false,nombre:'',correo:'',env:''};render()}}
 render();
