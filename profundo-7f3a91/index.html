@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Tu Ikigai a profundidad | Mamá Factura</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--pri:#304B5E;--sec:#C48324;--tit:#1F303D;--cla:#F1F1E6;--azu:#B6D1E8;--txt:#2B3640;--sua:#6B7680;--lin:#E3E6E8}
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:var(--txt);font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:600px;margin:0 auto;padding:20px 20px 56px}
+h1,h2,h3{color:var(--tit);line-height:1.2;margin:0 0 12px}
+h1{font-size:27px}h2{font-size:22px}h3{font-size:18px}
+p{margin:0 0 14px}
+.marca{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sua);margin-bottom:22px}
+.btn{display:block;width:100%;border:0;border-radius:12px;background:var(--pri);color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:17px;cursor:pointer;text-align:center;margin:8px 0}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.lin{background:#fff;color:var(--pri);border:1.5px solid var(--pri)}
+.link{background:none;border:0;color:var(--sua);font:inherit;font-size:15px;padding:10px 0;cursor:pointer}
+.nota{font-size:14px;color:var(--sua)}
+.barra{height:4px;background:var(--lin);border-radius:4px;overflow:hidden;margin:2px 0 18px}
+.barra i{display:block;height:100%;background:var(--sec);transition:width .25s}
+.tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;color:var(--sec)}
+.preg{font-size:21px;color:var(--tit);font-weight:700;line-height:1.3;margin-bottom:8px}
+.ayuda{font-size:15px;color:var(--sua);margin-bottom:14px}
+textarea,input[type=text]{width:100%;border:1.5px solid var(--lin);border-radius:12px;padding:14px;font:inherit;color:var(--txt);background:#fff}
+textarea{min-height:130px;resize:vertical}
+textarea:focus,input:focus{outline:none;border-color:var(--pri)}
+.escala{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:6px 0}
+.escala button,.op button{border:1.5px solid var(--lin);background:#fff;border-radius:12px;font-family:inherit;font-weight:700;color:var(--tit);cursor:pointer}
+.escala button{padding:16px 0;font-size:18px}
+.escala button.on,.op button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.op button{display:block;width:100%;text-align:left;padding:15px 16px;margin-bottom:8px;font-weight:400}
+.op button.on{font-weight:700}
+.extremos{display:flex;justify-content:space-between;font-size:13px;color:var(--sua);margin-bottom:10px}
+.pie{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.caja{border:1px solid var(--lin);border-radius:14px;padding:16px;margin:0 0 14px}
+.diag{background:var(--pri);color:#fff;border-radius:14px;padding:20px;margin:0 0 18px}
+.diag h2{color:#fff}
+.cita{color:var(--pri);font-weight:600}
+.accion{border-left:4px solid var(--sec);background:var(--cla);border-radius:0 12px 12px 0;padding:14px 16px;margin:0 0 14px}
+.fz{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;background:#E8F0E6;color:#2E5A2A;margin-left:6px}
+label.campo{display:block;font-weight:700;color:var(--tit);margin:14px 0 6px;font-size:15px}
+.oculto{display:none!important}
+@media print{.btn,.link,.nota.no{display:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var BLOQUES = {
+ viv:{n:'Lo que ya te da vida',c:'Parte de lo pequeño y cotidiano: ahí empieza el Ikigai.'},
+ ama:{n:'Lo que amas',c:'Lo que harías aunque nadie te aplaudiera.'},
+ buena:{n:'En qué eres buena',c:'Lo que ya haces bien, aunque no te parezca especial.'},
+ mundo:{n:'Lo que el mundo necesita',c:'El problema de otras personas que tú conoces desde adentro.'},
+ pagar:{n:'Lo que ya te pagan o te pagarían',c:'Aquí empieza a verse tu oferta.'},
+ frena:{n:'Lo que te frena',c:'Ponerle nombre quita peso. Sé honesta.'},
+ hacia:{n:'Hacia dónde',c:'Lo que quieres y el primer paso.'}
+};
+var P = [
+ {b:'viv',q:'¿Qué momento de tu semana pasada te hizo sentir «para esto estoy aquí»?',a:'Puede ser pequeño: un café tranquilo, algo que le explicaste a alguien, algo que dejaste ordenado.'},
+ {b:'viv',q:'¿Qué haces que se te pasa el tiempo sin darte cuenta?'},
+ {b:'ama',q:'¿Qué harías aunque nadie te aplaudiera? Escribe tres cosas.'},
+ {b:'ama',q:'¿De qué te piden que hables o cuentes?'},
+ {b:'buena',q:'¿Para qué te piden ayuda las personas con más frecuencia?'},
+ {b:'buena',q:'¿Qué te sale fácil que a otras les cuesta?'},
+ {b:'buena',q:'¿Qué resultado concreto has logrado para otra persona o para tu casa?',a:'Un resultado se puede contar: «organicé…», «logré que…», «enseñé a…».'},
+ {b:'mundo',q:'¿Qué problema de otras mamás conoces desde adentro?'},
+ {b:'mundo',q:'¿A quién ves sufriendo con eso y te dan ganas de ayudar?',a:'Descríbela como si fuera una persona real: cómo vive, qué le pesa.'},
+ {b:'pagar',q:'¿Qué te han pagado alguna vez, aunque haya sido poco?'},
+ {b:'pagar',q:'¿Qué compraría una persona que conoces si tú se lo ofrecieras mañana?'},
+ {b:'frena',q:'¿Cuál es tu miedo, con nombre y apellido?',a:'No «miedo a fallar»: qué exactamente temes que pase, o que alguien diga.'},
+ {b:'frena',q:'¿Cuántas horas reales a la semana puedes darle, siendo honesta?',op:['Menos de 1 hora','Entre 1 y 3 horas','Entre 3 y 5 horas','Más de 5 horas']},
+ {b:'frena',q:'¿Qué «aún no estoy lista» te dices?'},
+ {b:'hacia',q:'Si en seis meses pudieras decir «lo logré», ¿qué sería?'},
+ {b:'hacia',q:'¿Qué paso pequeño podrías dar esta semana?',a:'Pequeño de verdad: que quepa en 15 minutos.'}
+];
+var CL = {ama:'Lo que amas',buena:'En qué eres buena',mundo:'Lo que el mundo necesita',pagar:'Lo que te pagan o te pagarían'};
+var ORDEN = ['ama','buena','mundo','pagar'];
+var ZONAS = [
+ {k:'pasion',n:'Pasión',c:['ama','buena'],d:'Lo que amas y haces bien. Te falta ver a quién le sirve y quién paga.'},
+ {k:'mision',n:'Misión',c:['ama','mundo'],d:'Lo que amas y el mundo necesita. Te falta bajarlo a algo que se pueda cobrar.'},
+ {k:'vocacion',n:'Vocación',c:['mundo','pagar'],d:'Lo que el mundo necesita y alguien pagaría. Te falta que sea algo que disfrutes.'},
+ {k:'profesion',n:'Profesión',c:['buena','pagar'],d:'Lo que haces bien y se paga. Te falta conectarlo con lo que de verdad te mueve.'}
+];
+// qué preguntas alimentan cada círculo (índices base 0)
+var DE = {ama:[0,1,2,3],buena:[4,5,6],mundo:[7,8],pagar:[9,10]};
+var K='mf-ikigai-profundo';
+var S = load() || {i:-1, r:P.map(function(){return ''}), c:{}, e:{}, fin:false};
+var app=document.getElementById('app');
+function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function lleno(i){return (S.r[i]||'').trim().length>0}
+
+function render(){
+  if(S.fin) return resultado();
+  if(S.i<0) return inicio();
+  if(S.i>=P.length) return calificar();
+  var p=P[S.i], b=BLOQUES[p.b], pct=Math.round(S.i/P.length*100);
+  var h='<div class="marca">Mamá Factura · Tu Ikigai a profundidad</div>';
+  h+='<div class="barra"><i style="width:'+pct+'%"></i></div>';
+  h+='<div class="tag">'+esc(b.n)+' · '+(S.i+1)+' de '+P.length+'</div>';
+  h+='<div class="preg">'+esc(p.q)+'</div>';
+  h+='<div class="ayuda">'+esc(p.a||b.c)+'</div>';
+  if(p.op){
+    h+='<div class="op">'+p.op.map(function(o){return '<button class="'+(S.r[S.i]===o?'on':'')+'" onclick="op('+JSON.stringify(o).replace(/"/g,'&quot;')+')">'+esc(o)+'</button>'}).join('')+'</div>';
+  } else {
+    h+='<textarea id="t" placeholder="Escribe con tus palabras" oninput="S.r[S.i]=this.value;save();document.getElementById(\'sig\').disabled=!this.value.trim()">'+esc(S.r[S.i])+'</textarea>';
+  }
+  h+='<button class="btn" id="sig" onclick="sig()" '+(lleno(S.i)?'':'disabled')+'>'+(S.i===P.length-1?'Ver mi resultado':'Siguiente')+'</button>';
+  h+='<div class="pie"><button class="link" onclick="atras()">← Atrás</button><span class="nota">Se guarda solo en este dispositivo</span></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+  var t=document.getElementById('t'); if(t&&!t.value) t.focus();
+}
+function inicio(){
+  app.innerHTML='<div class="marca">Mamá Factura · Para quienes ya están dentro</div>'+
+  '<h1>Tu Ikigai a profundidad</h1>'+
+  '<p>El test gratis te dijo dónde estás. Esta versión te ayuda a llegar a algo concreto: <b>tu enfoque en una frase y un paso para esta semana</b>.</p>'+
+  '<p>Son 16 preguntas, unos 20 minutos. No hay respuestas buenas ni malas. Escribe como hablas: tus propias palabras son la materia prima de tu oferta.</p>'+
+  '<p class="nota">Tus respuestas se guardan solo en este dispositivo. Si cierras y vuelves, sigues donde ibas.</p>'+
+  '<button class="btn" onclick="S.i=0;save();render()">'+(S.r.some(function(x){return x})?'Seguir':'Empezar')+'</button>';
+}
+function op(o){S.r[S.i]=o;save();render()}
+function sig(){S.i++;save();render()}
+function atras(){if(S.i>0){S.i--;save();render()}else{S.i=-1;render()}}
+
+function calificar(){
+  var h='<div class="marca">Mamá Factura · Casi listo</div><div class="barra"><i style="width:94%"></i></div>';
+  h+='<h2>Última cosa: ¿qué tan clara sientes cada parte?</h2><p class="ayuda">1 es «no la veo», 5 es «la tengo clara». Con esto armo tu zona más fuerte.</p>';
+  ORDEN.forEach(function(k){
+    h+='<label class="campo">'+CL[k]+'</label><div class="escala" data-k="'+k+'">'+[1,2,3,4,5].map(function(n){return '<button class="'+(S.c[k]===n?'on':'')+'" onclick="cal(\''+k+'\','+n+')">'+n+'</button>'}).join('')+'</div>';
+  });
+  var ok=ORDEN.every(function(k){return S.c[k]});
+  h+='<button class="btn" '+(ok?'':'disabled')+' onclick="S.fin=true;save();render()">Ver mi resultado</button>';
+  h+='<div class="pie"><button class="link" onclick="S.i=P.length-1;render()">← Atrás</button></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function cal(k,n){S.c[k]=n;save();calificar()}
+
+function palabras(k){return DE[k].filter(lleno).map(function(i){return S.r[i].trim()})}
+function resumen(t){t=t.replace(/\s+/g,' ');return t.length>170?t.slice(0,167)+'…':t}
+function resultado(){
+  var z=ZONAS.map(function(x){
+    var f=function(k){return (S.c[k]||0)*1000+palabras(k).join('').length};
+    return {z:x,s:f(x.c[0])+f(x.c[1])};
+  }).sort(function(a,b){return b.s-a.s});
+  var top=z[0].z;
+  var horas=S.r[12], paso=S.r[15].trim();
+  var def=(S.e.q!==undefined)?S.e:{q:resumen(S.r[8]).replace(/[.\s]+$/,''), p:resumen(S.r[7]).replace(/[.\s]+$/,''), a:resumen(S.r[4]).replace(/[.\s]+$/,'')};
+  S.e=def;
+  var h='<div class="marca">Mamá Factura · Tu resultado</div>';
+  h+='<div class="diag"><h2>Tu zona más fuerte: '+esc(top.n)+'</h2><p style="margin:0">'+esc(top.d)+'</p></div>';
+  h+='<h3>Tus cuatro círculos, con tus palabras</h3>';
+  ORDEN.forEach(function(k){
+    var w=palabras(k).slice(0,2).map(function(t){return '<span class="cita">«'+esc(resumen(t))+'»</span>'}).join('<br>');
+    h+='<div class="caja"><b>'+CL[k]+'</b><span class="fz">claridad '+S.c[k]+'/5</span><p style="margin:8px 0 0">'+w+'</p></div>';
+  });
+  h+='<h3>Tu enfoque en una frase</h3><p class="ayuda">Ya la armé con tus respuestas. Edítala hasta que suene a ti.</p>';
+  h+='<div class="caja">Ayudo a <input type="text" id="e_q" value="'+esc(def.q)+'" oninput="S.e.q=this.value;save()">'+
+     '<label class="campo">con</label><input type="text" id="e_p" value="'+esc(def.p)+'" oninput="S.e.p=this.value;save()">'+
+     '<label class="campo">a partir de</label><input type="text" id="e_a" value="'+esc(def.a)+'" oninput="S.e.a=this.value;save()"></div>';
+  h+='<h3>Tu paso para los próximos 7 días</h3>';
+  h+='<div class="accion"><b>Tu paso:</b> '+esc(paso)+'<br><span class="nota">Ponle día y hora hoy. Si no tiene fecha, no existe.</span></div>';
+  h+='<div class="accion"><b>Para validar tu enfoque:</b> '+validar(horas)+'</div>';
+  var m=S.r[11].trim();
+  h+='<div class="caja"><b>Tu miedo, con nombre:</b> <span class="cita">«'+esc(resumen(m))+'»</span><p class="nota" style="margin:8px 0 0">Haz tu balanza: este miedo de un lado y tus ganas del otro. Léelas en voz alta.</p></div>';
+  h+='<p><b>Sigue con el módulo 1 de Mamá Factura.</b> Lo que escribiste aquí es el punto de partida de tu enfoque y de tu oferta.</p>';
+  h+='<button class="btn" onclick="copiar()">Copiar mi resultado</button><button class="btn lin" onclick="window.print()">Guardar como PDF</button>';
+  h+='<div class="pie"><button class="link" onclick="S.fin=false;S.i=P.length;render()">← Cambiar mis respuestas</button><button class="link" onclick="reiniciar()">Empezar de nuevo</button></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function validar(h){
+  if(h==='Menos de 1 hora') return 'con poco tiempo, solo escribe tu frase en una nota y envíasela hoy a una persona que encaje con ella. Pregúntale: «¿esto te suena a algo que necesitas?». Son 15 minutos.';
+  if(h==='Entre 1 y 3 horas') return 'habla con dos personas que encajen con tu frase. Pregúntales qué es lo que más les pesa con ese tema y si pagarían por ayuda. Anota sus palabras tal cual.';
+  return 'escribe el borrador de tu oferta en una hoja (nombre, para quién, qué incluye, precio tentativo) y ofrécesela a una persona real esta semana. Una respuesta, sea sí o no, vale más que tres semanas pensándolo.';
+}
+function copiar(){
+  var t='MI IKIGAI A PROFUNDIDAD\n\nZona más fuerte: '+document.querySelector('.diag h2').textContent.replace('Tu zona más fuerte: ','')+'\n\n';
+  ORDEN.forEach(function(k){t+=CL[k]+' (claridad '+S.c[k]+'/5):\n'+palabras(k).map(function(x){return '- '+x}).join('\n')+'\n\n'});
+  t+='Mi enfoque: Ayudo a '+S.e.q+' con '+S.e.p+', a partir de '+S.e.a+'.\n\nMi paso de 7 días: '+S.r[15]+'\nMi miedo: '+S.r[11]+'\nMi meta a 6 meses: '+S.r[13]+'\n';
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert('Copiado. Pégalo en tus notas.')},function(){prompt('Copia tu resultado:',t)});
+}
+function reiniciar(){if(confirm('Se borran tus respuestas de este dispositivo. ¿Empezar de nuevo?')){localStorage.removeItem(K);S={i:-1,r:P.map(function(){return ''}),c:{},e:{},fin:false};render()}}
+render();
+</script>
+</body>
+</html>
