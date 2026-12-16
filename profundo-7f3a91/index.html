@@ -88,7 +88,9 @@ var ZONAS = [
 // qué preguntas alimentan cada círculo (índices base 0)
 var DE = {ama:[0,1,2,3],buena:[4,5,6],mundo:[7,8],pagar:[9,10]};
 var K='mf-ikigai-profundo';
-var S = load() || {i:-1, r:P.map(function(){return ''}), c:{}, e:{}, fin:false};
+var API='https://script.google.com/macros/s/AKfycbw-4oX9RxoLfSY0miyczhisVwavZ3yaQKWB-puYmQElspaJehUbHFzKyEOHNt-1IrE/exec';
+var S = load() || {i:-1, r:P.map(function(){return ''}), c:{}, e:{}, fin:false, nombre:'', correo:'', env:''};
+S.nombre=S.nombre||'';S.correo=S.correo||'';S.env=S.env||'';
 var app=document.getElementById('app');
 function load(){try{return JSON.parse(localStorage.getItem(K))}catch(e){return null}}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
@@ -97,6 +99,7 @@ function lleno(i){return (S.r[i]||'').trim().length>0}
 
 function render(){
   if(S.fin) return resultado();
+  if(S.i===P.length+1) return datos();
   if(S.i<0) return inicio();
   if(S.i>=P.length) return calificar();
   var p=P[S.i], b=BLOQUES[p.b], pct=Math.round(S.i/P.length*100);
@@ -120,7 +123,7 @@ function inicio(){
   '<h1>Tu Ikigai a profundidad</h1>'+
   '<p>El test gratis te dijo dónde estás. Esta versión te ayuda a llegar a algo concreto: <b>tu enfoque en una frase y un paso para esta semana</b>.</p>'+
   '<p>Son 16 preguntas, unos 20 minutos. No hay respuestas buenas ni malas. Escribe como hablas: tus propias palabras son la materia prima de tu oferta.</p>'+
-  '<p class="nota">Tus respuestas se guardan solo en este dispositivo. Si cierras y vuelves, sigues donde ibas.</p>'+
+  '<p class="nota">Mientras escribes, se guarda en este dispositivo: si cierras y vuelves, sigues donde ibas. Al final te envío tu resultado por correo.</p>'+
   '<button class="btn" onclick="S.i=0;save();render()">'+(S.r.some(function(x){return x})?'Seguir':'Empezar')+'</button>';
 }
 function op(o){S.r[S.i]=o;save();render()}
@@ -134,9 +137,40 @@ function calificar(){
     h+='<label class="campo">'+CL[k]+'</label><div class="escala" data-k="'+k+'">'+[1,2,3,4,5].map(function(n){return '<button class="'+(S.c[k]===n?'on':'')+'" onclick="cal(\''+k+'\','+n+')">'+n+'</button>'}).join('')+'</div>';
   });
   var ok=ORDEN.every(function(k){return S.c[k]});
-  h+='<button class="btn" '+(ok?'':'disabled')+' onclick="S.fin=true;save();render()">Ver mi resultado</button>';
+  h+='<button class="btn" '+(ok?'':'disabled')+' onclick="S.i=P.length+1;save();render()">Siguiente</button>';
   h+='<div class="pie"><button class="link" onclick="S.i=P.length-1;render()">← Atrás</button></div>';
   app.innerHTML=h; window.scrollTo(0,0);
+}
+function datos(){
+  var h='<div class="marca">Mamá Factura · Último paso</div><div class="barra"><i style="width:98%"></i></div>';
+  h+='<h2>¿A dónde te envío tu resultado?</h2><p class="ayuda">Te lo mando por correo para que no se pierda y puedas volver a él cuando armes tu oferta. Revisa también spam o promociones.</p>';
+  h+='<label class="campo">Tu nombre</label><input type="text" id="d_n" value="'+esc(S.nombre)+'" autocomplete="given-name">';
+  h+='<label class="campo">Tu correo</label><input type="text" id="d_c" inputmode="email" autocomplete="email" value="'+esc(S.correo)+'">';
+  h+='<input type="text" id="d_w" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">';
+  h+='<div class="nota" id="d_e" style="color:#A33A2A;min-height:20px;margin-top:8px"></div>';
+  h+='<button class="btn" onclick="enviarDatos()">Ver mi resultado</button>';
+  h+='<div class="pie"><button class="link" onclick="S.i=P.length;save();render()">← Atrás</button></div>';
+  app.innerHTML=h; window.scrollTo(0,0);
+}
+function enviarDatos(){
+  var n=document.getElementById('d_n').value.trim(), c=document.getElementById('d_c').value.trim().toLowerCase();
+  if(n.length<2){document.getElementById('d_e').textContent='Escribe tu nombre.';return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(c)){document.getElementById('d_e').textContent='Revisa tu correo: parece incompleto.';return}
+  S.nombre=n;S.correo=c;S.web=document.getElementById('d_w').value;S.fin=true;S.env='';save();render();mandar();
+}
+function mandar(){
+  var est=document.getElementById('estado'); if(est) est.textContent='Enviando a tu correo…';
+  fetch(API,{method:'POST',credentials:'omit',redirect:'follow',body:JSON.stringify({
+    accion:'profundo',nombre:S.nombre,correo:S.correo,web:S.web||'',respuestas:S.r,claridad:S.c,enfoque:S.e,
+    zona:(document.querySelector('.diag h2')||{textContent:''}).textContent.replace('Tu zona más fuerte: ',''),texto:texto()
+  })}).then(function(r){return r.json()}).then(function(j){
+    S.env=(j.ok&&j.resultado&&j.resultado.correoEnviado)?'ok':'fallo'; save(); estado();
+  }).catch(function(){S.env='fallo';save();estado()});
+}
+function estado(){
+  var e=document.getElementById('estado'); if(!e) return;
+  e.innerHTML=S.env==='ok'?'✓ Te lo envié a <b>'+esc(S.correo)+'</b>. Si no lo ves, revisa spam o promociones.':
+    (S.env==='fallo'?'No pude enviarlo ahora. Guarda tu resultado como PDF o cópialo, y toca «Enviar de nuevo».':'');
 }
 function cal(k,n){S.c[k]=n;save();calificar()}
 
@@ -168,22 +202,28 @@ function resultado(){
   var m=S.r[11].trim();
   h+='<div class="caja"><b>Tu miedo, con nombre:</b> <span class="cita">«'+esc(resumen(m))+'»</span><p class="nota" style="margin:8px 0 0">Haz tu balanza: este miedo de un lado y tus ganas del otro. Léelas en voz alta.</p></div>';
   h+='<p><b>Sigue con el módulo 1 de Mamá Factura.</b> Lo que escribiste aquí es el punto de partida de tu enfoque y de tu oferta.</p>';
+  h+='<div class="caja"><span id="estado" class="nota" style="color:var(--txt)"></span><button class="link" onclick="mandar()">Enviarme una copia actualizada (con mi enfoque editado)</button></div>';
   h+='<button class="btn" onclick="copiar()">Copiar mi resultado</button><button class="btn lin" onclick="window.print()">Guardar como PDF</button>';
   h+='<div class="pie"><button class="link" onclick="S.fin=false;S.i=P.length;render()">← Cambiar mis respuestas</button><button class="link" onclick="reiniciar()">Empezar de nuevo</button></div>';
-  app.innerHTML=h; window.scrollTo(0,0);
+  app.innerHTML=h; window.scrollTo(0,0); estado();
 }
 function validar(h){
   if(h==='Menos de 1 hora') return 'con poco tiempo, solo escribe tu frase en una nota y envíasela hoy a una persona que encaje con ella. Pregúntale: «¿esto te suena a algo que necesitas?». Son 15 minutos.';
   if(h==='Entre 1 y 3 horas') return 'habla con dos personas que encajen con tu frase. Pregúntales qué es lo que más les pesa con ese tema y si pagarían por ayuda. Anota sus palabras tal cual.';
   return 'escribe el borrador de tu oferta en una hoja (nombre, para quién, qué incluye, precio tentativo) y ofrécesela a una persona real esta semana. Una respuesta, sea sí o no, vale más que tres semanas pensándolo.';
 }
-function copiar(){
+function texto(){
   var t='MI IKIGAI A PROFUNDIDAD\n\nZona más fuerte: '+document.querySelector('.diag h2').textContent.replace('Tu zona más fuerte: ','')+'\n\n';
   ORDEN.forEach(function(k){t+=CL[k]+' (claridad '+S.c[k]+'/5):\n'+palabras(k).map(function(x){return '- '+x}).join('\n')+'\n\n'});
   t+='Mi enfoque: Ayudo a '+S.e.q+' con '+S.e.p+', a partir de '+S.e.a+'.\n\nMi paso de 7 días: '+S.r[15]+'\nMi miedo: '+S.r[11]+'\nMi meta a 6 meses: '+S.r[13]+'\n';
+  t+='\nTUS RESPUESTAS COMPLETAS\n'+P.map(function(p,i){return (i+1)+'. '+p.q+'\n   '+(S.r[i]||'')}).join('\n');
+  return t;
+}
+function copiar(){
+  var t=texto();
   (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){alert('Copiado. Pégalo en tus notas.')},function(){prompt('Copia tu resultado:',t)});
 }
-function reiniciar(){if(confirm('Se borran tus respuestas de este dispositivo. ¿Empezar de nuevo?')){localStorage.removeItem(K);S={i:-1,r:P.map(function(){return ''}),c:{},e:{},fin:false};render()}}
+function reiniciar(){if(confirm('Se borran tus respuestas de este dispositivo. ¿Empezar de nuevo?')){localStorage.removeItem(K);S={i:-1,r:P.map(function(){return ''}),c:{},e:{},fin:false,nombre:'',correo:'',env:''};render()}}
 render();
 </script>
 </body>
